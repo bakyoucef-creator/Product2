@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Produits - YouZinElegancia</title>
+    <link rel="stylesheet" href="myproduct.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>YouZinElegancia</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="#" class="nav-link">Accueil</a>
+                <a href="#" class="nav-link active">Produits</a>
+                <a href="#" class="nav-link">Magasins</a>
+                <a href="#" class="nav-link">Paramètres</a>
+            </div>
+            <div class="navbar-actions">
+                <select class="language-selector">
+                    <option value="fr">Français</option>
+                </select>
+                <button class="btn-profile">
+                    <span>👤</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="action-bar-left">
+                <h2 class="page-title">Mes Produits</h2>
+                <span class="product-count-badge" id="productCountBadge">6</span>
+                
+                <!-- Statistics Widget -->
+                <div class="stats-widget">
+                    <div class="stat-item">
+                        <span class="stat-label">Actifs</span>
+                        <span class="stat-value" id="activeCount">5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Archivés</span>
+                        <span class="stat-value" id="archivedCount">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Nouveaux</span>
+                        <span class="stat-value stat-new" id="newCount">2</span>
+                    </div>
+                </div>
+            </div>
+            <div class="action-bar-right">
+                <!-- View Toggle -->
+                <div class="view-toggle">
+                    <button class="view-btn active" id="gridViewBtn" title="Vue grille">
+                        ⊞
+                    </button>
+                    <button class="view-btn" id="tableViewBtn" title="Vue tableau">
+                        ☰
+                    </button>
+                </div>
+                
+                <button class="btn-export" id="exportExcelBtn" title="Exporter vers Excel">
+                    📥 Exporter Excel
+                </button>
+                
+                <button class="btn-stats" id="statsBtn" title="Voir les statistiques et analyses">
+                    📊 Statistiques
+                </button>
+                
+                <button class="btn-advanced-search" id="advancedSearchBtn" title="Recherche avancée">
+                    🔍 Avancé
+                </button>
+                
+                <select id="statusFilter" class="status-filter">
+                    <option value="all">Tous les produits</option>
+                    <option value="active">Actifs</option>
+                    <option value="archived">Archivés</option>
+                    <option value="new">Nouveaux</option>
+                </select>
+                <button class="btn-primary" id="addProductBtn">
+                    <span>+</span> Ajouter un produit
+                </button>
+            </div>
+        </div>
+
+        <!-- Advanced Search Panel -->
+        <div class="advanced-search-panel" id="advancedSearchPanel">
+            <div class="advanced-search-content">
+                <h3>🔍 Recherche avancée</h3>
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label>Nom du produit</label>
+                        <input type="text" id="filterName" placeholder="Rechercher par nom...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Marque</label>
+                        <input type="text" id="filterBrand" placeholder="Ex: Nike, Rolex...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Catégorie</label>
+                        <select id="filterCategory">
+                            <option value="">Toutes les catégories</option>
+                            <option value="montres">Montres de luxe</option>
+                            <option value="maroquinerie">Maroquinerie</option>
+                            <option value="chaussures">Chaussures</option>
+                            <option value="audio">Audio</option>
+                            <option value="parfumerie">Parfumerie</option>
+                            <option value="accessoires">Accessoires</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Prix minimum (€)</label>
+                        <input type="number" id="filterMinPrice" placeholder="0">
+                    </div>
+                    <div class="filter-group">
+                        <label>Prix maximum (€)</label>
+                        <input type="number" id="filterMaxPrice" placeholder="10000">
+                    </div>
+                    <div class="filter-group">
+                        <label>Stock</label>
+                        <select id="filterStock">
+                            <option value="">Tous</option>
+                            <option value="in-stock">En stock</option>
+                            <option value="out-of-stock">Rupture de stock</option>
+                            <option value="low-stock">Stock faible</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Statut</label>
+                        <select id="filterStatus">
+                            <option value="">Tous</option>
+                            <option value="active">Actif</option>
+                            <option value="archived">Archivé</option>
+                        </select>
+                    </div>
+                    <div class="filter-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="filterNew">
+                            Nouveaux produits uniquement
+                        </label>
+                    </div>
+                    <div class="filter-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="filterQuality">
+                            Offre de qualité uniquement
+                        </label>
+                    </div>
+                </div>
+                <div class="search-actions">
+                    <button class="btn-outline" id="resetFiltersBtn">Réinitialiser</button>
+                    <button class="btn-primary" id="applyFiltersBtn">Appliquer les filtres</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            
+            <!-- Product Card 1 - NEW -->
+            <div class="product-card" data-product-id="prod_001" data-status="active" data-is-new="true" data-brand="Rolex" data-category="montres" data-price="1299" data-stock-status="in-stock" data-has-quality="true">
+                <div class="product-image-container">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" alt="Montre Élégante" class="product-image main-image">
+                        <div class="hover-images">
+                            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=100&h=100&fit=crop" alt="Vue 2">
+                            <img src="https://images.unsplash.com/photo-1509941943102-10c232535736?w=100&h=100&fit=crop" alt="Vue 3">
+                            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=100&h=100&fit=crop" alt="Vue 4">
+                        </div>
+                    </div>
+                    <span class="badge badge-active">Actif</span>
+                    <span class="badge badge-new">🆕 Nouveau</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-meta-top">
+                        <span class="product-views">👁️ 2,340 vues</span>
+                        <span class="product-date">Il y a 2j</span>
+                    </div>
+                    
+                    <h3 class="product-name">Montre Élégante Premium</h3>
+                    <p class="product-meta">Rolex • Montres de luxe</p>
+                    
+                    <div class="product-pricing">
+                        <span class="price-current">1 299,00 €</span>
+                        <span class="price-original">1 599,00 €</span>
+                    </div>
+                    
+                    <div class="product-stock-tracker">
+                        <div class="stock-info">
+                            <span class="stock-label">Stock actuel:</span>
+                            <span class="stock-quantity">45 unités</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-bar-fill" style="width: 75%"></div>
+                        </div>
+                        <span class="stock-status stock-good">Stock bon niveau</span>
+                    </div>
+                    
+                    <div class="product-badges">
+                        <span class="badge-stock in-stock">En stock</span>
+                        <span class="badge-quality">Offre de qualité</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="action-row-main">
+                        <button class="btn-landing" data-action="landing" data-product-id="prod_001">
+                            🌐 Voir Landing Page
+                        </button>
+                        <button class="btn-copy" data-action="copy" data-product-id="prod_001" title="Copier le lien">
+                            📋
+                        </button>
+                        <button class="btn-print" data-action="print" data-product-id="prod_001" title="Imprimer">
+                            🖨️
+                        </button>
+                    </div>
+                    <div class="action-row-secondary">
+                        <button class="btn-secondary" data-action="modifier" data-product-id="prod_001">
+                            ✏️ Modifier
+                        </button>
+                        <button class="btn-secondary" data-action="store" data-product-id="prod_001">
+                            🏪 Magasin
+                        </button>
+                        <button class="btn-danger-outline" data-action="supprimer" data-product-id="prod_001">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card" data-product-id="prod_002" data-status="active" data-is-new="false" data-brand="Louis Vuitton" data-category="maroquinerie" data-price="2450" data-stock-status="in-stock" data-has-quality="true">
+                <div class="product-image-container">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop" alt="Sac à Main" class="product-image main-image">
+                        <div class="hover-images">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=100&h=100&fit=crop" alt="Vue 2">
+                            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=100&h=100&fit=crop" alt="Vue 3">
+                            <img src="https://images.unsplash.com/photo-1591561954555-607968c989ab?w=100&h=100&fit=crop" alt="Vue 4">
+                        </div>
+                    </div>
+                    <span class="badge badge-active">Actif</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-meta-top">
+                        <span class="product-views">👁️ 3,890 vues</span>
+                        <span class="product-date">Il y a 15j</span>
+                    </div>
+                    
+                    <h3 class="product-name">Sac à Main Designer Collection</h3>
+                    <p class="product-meta">Louis Vuitton • Maroquinerie</p>
+                    
+                    <div class="product-pricing">
+                        <span class="price-current">2 450,00 €</span>
+                    </div>
+                    
+                    <div class="product-stock-tracker">
+                        <div class="stock-info">
+                            <span class="stock-label">Stock actuel:</span>
+                            <span class="stock-quantity">12 unités</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-bar-fill" style="width: 40%"></div>
+                        </div>
+                        <span class="stock-status stock-low">Stock faible</span>
+                    </div>
+                    
+                    <div class="product-badges">
+                        <span class="badge-stock in-stock">En stock</span>
+                        <span class="badge-quality">Offre de qualité</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="action-row-main">
+                        <button class="btn-landing btn-landing-generate" data-action="landing" data-product-id="prod_002">
+                            🌐 Générer Landing Page
+                        </button>
+                        <button class="btn-print" data-action="print" data-product-id="prod_002" title="Imprimer">
+                            🖨️
+                        </button>
+                    </div>
+                    <div class="action-row-secondary">
+                        <button class="btn-secondary" data-action="modifier" data-product-id="prod_002">
+                            ✏️ Modifier
+                        </button>
+                        <button class="btn-secondary" data-action="store" data-product-id="prod_002">
+                            🏪 Magasin
+                        </button>
+                        <button class="btn-danger-outline" data-action="supprimer" data-product-id="prod_002">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card" data-product-id="prod_003" data-status="active" data-is-new="false" data-brand="Nike" data-category="chaussures" data-price="189" data-stock-status="out-of-stock" data-has-quality="false">
+                <div class="product-image-container">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="Sneakers" class="product-image main-image">
+                        <div class="hover-images">
+                            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=100&h=100&fit=crop" alt="Vue 2">
+                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=100&h=100&fit=crop" alt="Vue 3">
+                            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=100&h=100&fit=crop" alt="Vue 4">
+                        </div>
+                    </div>
+                    <span class="badge badge-active">Actif</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-meta-top">
+                        <span class="product-views">👁️ 1,520 vues</span>
+                        <span class="product-date">Il y a 8j</span>
+                    </div>
+                    
+                    <h3 class="product-name">Sneakers Limited Edition Sport</h3>
+                    <p class="product-meta">Nike • Chaussures</p>
+                    
+                    <div class="product-pricing">
+                        <span class="price-current">189,99 €</span>
+                        <span class="price-original">249,99 €</span>
+                    </div>
+                    
+                    <div class="product-stock-tracker">
+                        <div class="stock-info">
+                            <span class="stock-label">Stock actuel:</span>
+                            <span class="stock-quantity">0 unités</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="stock-status stock-out">Rupture de stock</span>
+                    </div>
+                    
+                    <div class="product-badges">
+                        <span class="badge-stock out-of-stock">Rupture de stock</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="action-row-main">
+                        <button class="btn-landing" data-action="landing" data-product-id="prod_003">
+                            🌐 Voir Landing Page
+                        </button>
+                        <button class="btn-copy" data-action="copy" data-product-id="prod_003" title="Copier le lien">
+                            📋
+                        </button>
+                        <button class="btn-print" data-action="print" data-product-id="prod_003" title="Imprimer">
+                            🖨️
+                        </button>
+                    </div>
+                    <div class="action-row-secondary">
+                        <button class="btn-secondary" data-action="modifier" data-product-id="prod_003">
+                            ✏️ Modifier
+                        </button>
+                        <button class="btn-secondary" data-action="store" data-product-id="prod_003">
+                            🏪 Magasin
+                        </button>
+                        <button class="btn-danger-outline" data-action="supprimer" data-product-id="prod_003">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 - NEW -->
+            <div class="product-card" data-product-id="prod_004" data-status="active" data-is-new="true" data-brand="Sony" data-category="audio" data-price="349" data-stock-status="in-stock" data-has-quality="true">
+                <div class="product-image-container">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" alt="Casque Audio" class="product-image main-image">
+                        <div class="hover-images">
+                            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=100&h=100&fit=crop" alt="Vue 2">
+                            <img src="https://images.unsplash.com/photo-1545127398-14699f92334b?w=100&h=100&fit=crop" alt="Vue 3">
+                            <img src="https://images.unsplash.com/photo-1577174881658-0f30157f72ea?w=100&h=100&fit=crop" alt="Vue 4">
+                        </div>
+                    </div>
+                    <span class="badge badge-active">Actif</span>
+                    <span class="badge badge-new">🆕 Nouveau</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-meta-top">
+                        <span class="product-views">👁️ 890 vues</span>
+                        <span class="product-date">Il y a 1j</span>
+                    </div>
+                    
+                    <h3 class="product-name">Casque Audio Premium Sans Fil</h3>
+                    <p class="product-meta">Sony • Audio</p>
+                    
+                    <div class="product-pricing">
+                        <span class="price-current">349,00 €</span>
+                        <span class="price-original">449,00 €</span>
+                    </div>
+                    
+                    <div class="product-stock-tracker">
+                        <div class="stock-info">
+                            <span class="stock-label">Stock actuel:</span>
+                            <span class="stock-quantity">78 unités</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-bar-fill" style="width: 90%"></div>
+                        </div>
+                        <span class="stock-status stock-excellent">Stock excellent</span>
+                    </div>
+                    
+                    <div class="product-badges">
+                        <span class="badge-stock in-stock">En stock</span>
+                        <span class="badge-quality">Offre de qualité</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="action-row-main">
+                        <button class="btn-landing" data-action="landing" data-product-id="prod_004">
+                            🌐 Voir Landing Page
+                        </button>
+                        <button class="btn-copy" data-action="copy" data-product-id="prod_004" title="Copier le lien">
+                            📋
+                        </button>
+                        <button class="btn-print" data-action="print" data-product-id="prod_004" title="Imprimer">
+                            🖨️
+                        </button>
+                    </div>
+                    <div class="action-row-secondary">
+                        <button class="btn-secondary" data-action="modifier" data-product-id="prod_004">
+                            ✏️ Modifier
+                        </button>
+                        <button class="btn-secondary" data-action="store" data-product-id="prod_004">
+                            🏪 Magasin
+                        </button>
+                        <button class="btn-danger-outline" data-action="supprimer" data-product-id="prod_004">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 5 - ARCHIVED -->
+            <div class="product-card" data-product-id="prod_005" data-status="archived" data-is-new="false" data-brand="Chanel" data-category="parfumerie" data-price="175" data-stock-status="in-stock" data-has-quality="false">
+                <div class="product-image-container">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=400&fit=crop" alt="Parfum" class="product-image main-image">
+                        <div class="hover-images">
+                            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=100&h=100&fit=crop" alt="Vue 2">
+                            <img src="https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=100&h=100&fit=crop" alt="Vue 3">
+                            <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=100&h=100&fit=crop" alt="Vue 4">
+                        </div>
+                    </div>
+                    <span class="badge badge-archived">Archivé</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-meta-top">
+                        <span class="product-views">👁️ 2,100 vues</span>
+                        <span class="product-date">Il y a 45j</span>
+                    </div>
+                    
+                    <h3 class="product-name">Parfum de Luxe Édition Limitée</h3>
+                    <p class="product-meta">Chanel • Parfumerie</p>
+                    
+                    <div class="product-pricing">
+                        <span class="price-current">175,00 €</span>
+                    </div>
+                    
+                    <div class="product-stock-tracker">
+                        <div class="stock-info">
+                            <span class="stock-label">Stock actuel:</span>
+                            <span class="stock-quantity">5 unités</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-bar-fill" style="width: 25%"></div>
+                        </div>
+                        <span class="stock-status stock-low">Stock faible</span>
+                    </div>
+                    
+                    <div class="product-badges">
+                        <span class="badge-stock in-stock">En stock</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="action-row-main">
+                        <button class="btn-landing btn-landing-generate" data-action="landing" data-product-id="prod_005">
+                            🌐 Générer Landing Page
+                        </button>
+                        <button class="btn-print" data-action="print" data-product-id="prod_005" title="Imprimer">
+                            🖨️
+                        </button>
+                    </div>
+                    <div class="action-row-secondary">
+                        <button class="btn-secondary" data-action="modifier" data-product-id="prod_005">
+                            ✏️ Modifier
+                        </button>
+                        <button class="btn-secondary" data-action="store" data-product-id="prod_005">
+                            🏪 Magasin
+                        </button>
+                        <button class="btn-danger-outline" data-action="supprimer" data-product-id="prod_005">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 6 -->
+            <div class="product-card" data-product-id="prod_006" data-status="active" data-is-new="false" data-brand="Ray-Ban" data-category="accessoires" data-price="159" data-stock-status="in-stock" data-has-quality="true">
+                <div class="product-image-container">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop" alt="Lunettes" class="product-image main-image">
+                        <div class="hover-images">
+                            <img src="https://images.unsplash.com/photo-1572635196184-84e35138cf62?w=100&h=100&fit=crop" alt="Vue 2">
+                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=100&h=100&fit=crop" alt="Vue 3">
+                            <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=100&h=100&fit=crop" alt="Vue 4">
+                        </div>
+                    </div>
+                    <span class="badge badge-active">Actif</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-meta-top">
+                        <span class="product-views">👁️ 1,710 vues</span>
+                        <span class="product-date">Il y a 12j</span>
+                    </div>
+                    
+                    <h3 class="product-name">Lunettes de Soleil Aviateur Premium</h3>
+                    <p class="product-meta">Ray-Ban • Accessoires</p>
+                    
+                    <div class="product-pricing">
+                        <span class="price-current">159,00 €</span>
+                        <span class="price-original">199,00 €</span>
+                    </div>
+                    
+                    <div class="product-stock-tracker">
+                        <div class="stock-info">
+                            <span class="stock-label">Stock actuel:</span>
+                            <span class="stock-quantity">32 unités</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-bar-fill" style="width: 60%"></div>
+                        </div>
+                        <span class="stock-status stock-good">Stock bon niveau</span>
+                    </div>
+                    
+                    <div class="product-badges">
+                        <span class="badge-stock in-stock">En stock</span>
+                        <span class="badge-quality">Offre de qualité</span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="action-row-main">
+                        <button class="btn-landing" data-action="landing" data-product-id="prod_006">
+                            🌐 Voir Landing Page
+                        </button>
+                        <button class="btn-copy" data-action="copy" data-product-id="prod_006" title="Copier le lien">
+                            📋
+                        </button>
+                        <button class="btn-print" data-action="print" data-product-id="prod_006" title="Imprimer">
+                            🖨️
+                        </button>
+                    </div>
+                    <div class="action-row-secondary">
+                        <button class="btn-secondary" data-action="modifier" data-product-id="prod_006">
+                            ✏️ Modifier
+                        </button>
+                        <button class="btn-secondary" data-action="store" data-product-id="prod_006">
+                            🏪 Magasin
+                        </button>
+                        <button class="btn-danger-outline" data-action="supprimer" data-product-id="prod_006">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Table View (Hidden by default) -->
+        <div class="products-table-container" id="productsTable" style="display: none;">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Produit</th>
+                        <th>Marque</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Vues</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Table rows will be injected here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Loading Indicator for Infinite Scroll -->
+        <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+            <div class="spinner"></div>
+            <p>Chargement des produits...</p>
+        </div>
+
+        <!-- End of Products Message -->
+        <div class="end-message" id="endMessage" style="display: none;">
+            <p>✓ Tous les produits ont été chargés</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon">📦</div>
+            <h3>Aucun produit trouvé</h3>
+            <p>Aucun produit ne correspond à vos critères de recherche</p>
+            <button class="btn-primary btn-large" id="clearFiltersBtn">
+                Réinitialiser les filtres
+            </button>
+        </div>
+    </main>
+
+    <!-- Statistics Modal -->
+    <div class="modal-overlay" id="statsModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>📊 Statistiques et Analyses</h3>
+                <button class="modal-close" id="closeStatsModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <h4>Total Produits</h4>
+                            <p class="stat-number" id="totalProducts">6</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h4>Produits Actifs</h4>
+                            <p class="stat-number" id="statsActiveProducts">5</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-info">
+                            <h4>Produits Archivés</h4>
+                            <p class="stat-number" id="statsArchivedProducts">1</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🆕</div>
+                        <div class="stat-info">
+                            <h4>Nouveaux Produits</h4>
+                            <p class="stat-number stat-highlight" id="statsNewProducts">2</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-info">
+                            <h4>Total Vues</h4>
+                            <p class="stat-number" id="totalViews">12,450</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h4>Moyenne Vues/Produit</h4>
+                            <p class="stat-number" id="avgViews">2,075</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-section">
+                    <h4>📊 Répartition des produits par statut</h4>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: #10b981;"></span>
+                            <span>Actifs: <strong id="chartActiveCount">5</strong></span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: #6b7280;"></span>
+                            <span>Archivés: <strong id="chartArchivedCount">1</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Confirmer la suppression</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Vous êtes sur le point de supprimer le produit <strong id="productNameToDelete"></strong>.</p>
+                <p>Cette action est définitive et les données seront supprimées sous 72 heures.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelDeleteBtn">Annuler</button>
+                <button class="btn-danger" id="confirmDeleteBtn" data-product-id="">Supprimer définitivement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Preview (Hidden) -->
+    <div id="printArea" style="display: none;"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="myproduct.js"></script>
+</body>
+</html>
